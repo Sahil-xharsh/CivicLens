@@ -41,3 +41,19 @@ The frozen test report selects its emergency threshold from dev, verifies the te
 ```
 
 The test report is written to `reports/baseline-test-report.json`. Results describe this authored dataset and do not establish real-world service performance.
+
+## Model comparison
+
+The comparison fits the TF-IDF baseline and a multilingual sentence encoder on train rows, selects each emergency threshold on development rows, verifies the frozen test checksum, and evaluates the same test split:
+
+```powershell
+.venv\Scripts\python scripts/compare_models.py
+```
+
+The encoder model is downloaded on first use. The report is written to `reports/model-comparison.json`. To include a locally installed Ollama model, provide its local model name:
+
+```powershell
+.venv\Scripts\python scripts/compare_models.py --prompt-model qwen3:4b
+```
+
+Prompt calls are cached during a run. The prompted model's confidence and emergency score are model estimates and are not calibrated probabilities. The comparison evaluates the frozen test data after threshold selection on development data and does not use test results for tuning.

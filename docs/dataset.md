@@ -35,4 +35,6 @@ Use `--train-dev`, `--test`, and `--provenance` to check alternate files. The re
 
 ## Baseline
 
-The TF-IDF baseline is in `src/civiclens/baseline.py`. Run `python scripts/train_baseline.py` for development metrics and development-based emergency threshold selection. Run `python scripts/evaluate_baseline.py` to refit on train, verify the test checksum, and report metrics on the frozen test set. The test report is written to `reports/baseline-test-report.json`; test metrics are not used for further tuning.
+The TF-IDF baseline is in `src/civiclens/baseline.py`. Run `python scripts/train_baseline.py` for development metrics and development-based emergency threshold selection. Run `python scripts/evaluate_baseline.py` to refit on train, verify the test checksum, and report metrics on the frozen test set. The test report is written to `reports/baseline-test-report.json`.
+
+Run `python scripts/compare_models.py` to compare TF-IDF with a multilingual sentence encoder. Each model is fit on train rows, with its emergency threshold selected on dev rows; the frozen test checksum is verified before evaluation. An optional local prompted model can be included with `--prompt-model <local-model-name>`. Comparison results are written to `reports/model-comparison.json`. Test metrics are reported for evidence and are not used for further tuning.
