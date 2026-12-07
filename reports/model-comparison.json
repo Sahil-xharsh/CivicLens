@@ -1,0 +1,401 @@
+{
+  "training_count": 163,
+  "development_count": 37,
+  "test_count": 100,
+  "test_manifest_sha256": "544b3996f636899a540db74e3bd661d67b105978e362d575220fe688a26a626a",
+  "models": {
+    "tfidf_logistic_regression": {
+      "model": "tfidf_logistic_regression",
+      "threshold_selection": {
+        "method": "highest emergency F1 on dev; ties choose the higher threshold",
+        "threshold": 0.55,
+        "emergency_f1": 0.5,
+        "dev_emergency_count": 3
+      },
+      "development_metrics": {
+        "split": "dev",
+        "example_count": 37,
+        "emergency_threshold": 0.55,
+        "category": {
+          "macro_f1": 0.4324375072822277,
+          "macro_f1_ci_95": [
+            0.23377789279963196,
+            0.5750467389753103
+          ],
+          "per_category": {
+            "roads": {
+              "precision": 0.2777777777777778,
+              "recall": 1.0,
+              "f1": 0.43478260869565216
+            },
+            "water": {
+              "precision": 0.6,
+              "recall": 0.5,
+              "f1": 0.5454545454545454
+            },
+            "sanitation": {
+              "precision": 0.5,
+              "recall": 0.4,
+              "f1": 0.4444444444444444
+            },
+            "electricity": {
+              "precision": 0.5,
+              "recall": 0.2,
+              "f1": 0.2857142857142857
+            },
+            "drainage": {
+              "precision": 0.5,
+              "recall": 0.16666666666666666,
+              "f1": 0.25
+            },
+            "streetlights": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666
+            },
+            "other": {
+              "precision": 0.5,
+              "recall": 0.3333333333333333,
+              "f1": 0.4
+            }
+          }
+        },
+        "urgency": {
+          "macro_f1": 0.3252599890530925,
+          "macro_f1_ci_95": [
+            0.19166666666666668,
+            0.47934046331858277
+          ],
+          "per_urgency": {
+            "low": {
+              "precision": 1.0,
+              "recall": 0.125,
+              "f1": 0.2222222222222222
+            },
+            "medium": {
+              "precision": 0.6571428571428571,
+              "recall": 1.0,
+              "f1": 0.7931034482758621
+            },
+            "high": {
+              "precision": 1.0,
+              "recall": 0.16666666666666666,
+              "f1": 0.2857142857142857
+            },
+            "critical": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          }
+        },
+        "emergency_recall": {
+          "caught": 1,
+          "total": 3,
+          "value": 0.3333333333333333,
+          "ci_95": [
+            0.06149194472039621,
+            0.7923403991979522
+          ]
+        },
+        "category_accuracy_by_language": {
+          "en": 0.5,
+          "hi": 0.3333333333333333,
+          "hinglish": 0.5
+        }
+      },
+      "test_metrics": {
+        "split": "test",
+        "example_count": 100,
+        "emergency_threshold": 0.55,
+        "category": {
+          "macro_f1": 0.7631795432837309,
+          "macro_f1_ci_95": [
+            0.6738240366471641,
+            0.8424865101474237
+          ],
+          "per_category": {
+            "roads": {
+              "precision": 0.7058823529411765,
+              "recall": 0.8571428571428571,
+              "f1": 0.7741935483870968
+            },
+            "water": {
+              "precision": 0.6666666666666666,
+              "recall": 0.6666666666666666,
+              "f1": 0.6666666666666666
+            },
+            "sanitation": {
+              "precision": 0.7692307692307693,
+              "recall": 0.7142857142857143,
+              "f1": 0.7407407407407407
+            },
+            "electricity": {
+              "precision": 0.7333333333333333,
+              "recall": 0.8461538461538461,
+              "f1": 0.7857142857142857
+            },
+            "drainage": {
+              "precision": 0.8666666666666667,
+              "recall": 0.8125,
+              "f1": 0.8387096774193549
+            },
+            "streetlights": {
+              "precision": 1.0,
+              "recall": 0.7692307692307693,
+              "f1": 0.8695652173913043
+            },
+            "other": {
+              "precision": 0.6666666666666666,
+              "recall": 0.6666666666666666,
+              "f1": 0.6666666666666666
+            }
+          }
+        },
+        "urgency": {
+          "macro_f1": 0.5336298377028714,
+          "macro_f1_ci_95": [
+            0.4020640587116451,
+            0.6301269543032451
+          ],
+          "per_urgency": {
+            "low": {
+              "precision": 0.2727272727272727,
+              "recall": 0.23076923076923078,
+              "f1": 0.25
+            },
+            "medium": {
+              "precision": 0.5510204081632653,
+              "recall": 0.675,
+              "f1": 0.6067415730337079
+            },
+            "high": {
+              "precision": 0.6470588235294118,
+              "recall": 0.5789473684210527,
+              "f1": 0.6111111111111112
+            },
+            "critical": {
+              "precision": 0.8333333333333334,
+              "recall": 0.5555555555555556,
+              "f1": 0.6666666666666666
+            }
+          }
+        },
+        "emergency_recall": {
+          "caught": 6,
+          "total": 24,
+          "value": 0.25,
+          "ci_95": [
+            0.11999366228595004,
+            0.44899444005154004
+          ]
+        },
+        "category_accuracy_by_language": {
+          "en": 0.788235294117647,
+          "hi": 0.375,
+          "hinglish": 0.8571428571428571
+        }
+      }
+    },
+    "multilingual_encoder": {
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "threshold_selection": {
+        "method": "highest emergency F1 on dev; ties choose the higher threshold",
+        "threshold": 0.55,
+        "emergency_f1": 0.6666666666666666,
+        "dev_emergency_count": 3
+      },
+      "development_metrics": {
+        "split": "dev",
+        "example_count": 37,
+        "emergency_threshold": 0.55,
+        "category": {
+          "macro_f1": 0.5617259724402581,
+          "macro_f1_ci_95": [
+            0.3752939301717497,
+            0.6871212296107253
+          ],
+          "per_category": {
+            "roads": {
+              "precision": 0.625,
+              "recall": 1.0,
+              "f1": 0.7692307692307693
+            },
+            "water": {
+              "precision": 0.5,
+              "recall": 0.8333333333333334,
+              "f1": 0.625
+            },
+            "sanitation": {
+              "precision": 0.5,
+              "recall": 0.4,
+              "f1": 0.4444444444444444
+            },
+            "electricity": {
+              "precision": 1.0,
+              "recall": 0.6,
+              "f1": 0.75
+            },
+            "drainage": {
+              "precision": 1.0,
+              "recall": 0.16666666666666666,
+              "f1": 0.2857142857142857
+            },
+            "streetlights": {
+              "precision": 0.75,
+              "recall": 0.75,
+              "f1": 0.75
+            },
+            "other": {
+              "precision": 0.2857142857142857,
+              "recall": 0.3333333333333333,
+              "f1": 0.3076923076923077
+            }
+          }
+        },
+        "urgency": {
+          "macro_f1": 0.4119047619047619,
+          "macro_f1_ci_95": [
+            0.2705121920563097,
+            0.535799836533859
+          ],
+          "per_urgency": {
+            "low": {
+              "precision": 0.42857142857142855,
+              "recall": 0.375,
+              "f1": 0.4
+            },
+            "medium": {
+              "precision": 0.7894736842105263,
+              "recall": 0.6521739130434783,
+              "f1": 0.7142857142857143
+            },
+            "high": {
+              "precision": 0.4444444444444444,
+              "recall": 0.6666666666666666,
+              "f1": 0.5333333333333333
+            },
+            "critical": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          }
+        },
+        "emergency_recall": {
+          "caught": 2,
+          "total": 3,
+          "value": 0.6666666666666666,
+          "ci_95": [
+            0.2076596008020477,
+            0.9385080552796037
+          ]
+        },
+        "category_accuracy_by_language": {
+          "en": 1.0,
+          "hi": 0.6,
+          "hinglish": 0.5
+        }
+      },
+      "test_metrics": {
+        "split": "test",
+        "example_count": 100,
+        "emergency_threshold": 0.55,
+        "category": {
+          "macro_f1": 0.8673971198815797,
+          "macro_f1_ci_95": [
+            0.7891643103618592,
+            0.9267060467415988
+          ],
+          "per_category": {
+            "roads": {
+              "precision": 0.8125,
+              "recall": 0.9285714285714286,
+              "f1": 0.8666666666666667
+            },
+            "water": {
+              "precision": 0.6842105263157895,
+              "recall": 0.8666666666666667,
+              "f1": 0.7647058823529411
+            },
+            "sanitation": {
+              "precision": 1.0,
+              "recall": 0.8571428571428571,
+              "f1": 0.9230769230769231
+            },
+            "electricity": {
+              "precision": 1.0,
+              "recall": 0.9230769230769231,
+              "f1": 0.96
+            },
+            "drainage": {
+              "precision": 0.8666666666666667,
+              "recall": 0.8125,
+              "f1": 0.8387096774193549
+            },
+            "streetlights": {
+              "precision": 1.0,
+              "recall": 0.9230769230769231,
+              "f1": 0.96
+            },
+            "other": {
+              "precision": 0.7857142857142857,
+              "recall": 0.7333333333333333,
+              "f1": 0.7586206896551724
+            }
+          }
+        },
+        "urgency": {
+          "macro_f1": 0.42429988013512043,
+          "macro_f1_ci_95": [
+            0.3106907553404259,
+            0.5161059426214138
+          ],
+          "per_urgency": {
+            "low": {
+              "precision": 0.28,
+              "recall": 0.5384615384615384,
+              "f1": 0.3684210526315789
+            },
+            "medium": {
+              "precision": 0.36666666666666664,
+              "recall": 0.275,
+              "f1": 0.3142857142857143
+            },
+            "high": {
+              "precision": 0.5483870967741935,
+              "recall": 0.4473684210526316,
+              "f1": 0.4927536231884058
+            },
+            "critical": {
+              "precision": 0.42857142857142855,
+              "recall": 0.6666666666666666,
+              "f1": 0.5217391304347826
+            }
+          }
+        },
+        "emergency_recall": {
+          "caught": 13,
+          "total": 24,
+          "value": 0.5416666666666666,
+          "ci_95": [
+            0.3507486535891948,
+            0.72108666268789
+          ]
+        },
+        "category_accuracy_by_language": {
+          "en": 0.8823529411764706,
+          "hi": 0.875,
+          "hinglish": 0.5714285714285714
+        }
+      }
+    }
+  },
+  "limitations": [
+    "The frozen test split was evaluated only after each model's threshold was selected on development data.",
+    "The training split includes the synthetic pilot; results measure this authored dataset only.",
+    "The multilingual encoder is a fixed embedding model; logistic-regression heads use training rows only.",
+    "Prompted-model probabilities and confidence are model-reported estimates, not calibrated probabilities.",
+    "The prompted model is local through Ollama; no hosted inference cost is incurred by this comparison."
+  ]
+}

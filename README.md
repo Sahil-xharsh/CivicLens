@@ -6,7 +6,7 @@ CivicLens is a portfolio research project for classifying civic complaints and i
 
 - The label guide, dataset validator, and provenance records are in place.
 - The dataset has 300 rows: 170 human-labeled train/development examples, the 30-row synthetic pilot, and 100 human-labeled frozen test examples.
-- The TF-IDF and Logistic Regression baseline is implemented. On the frozen test set, category macro-F1 was 0.763, urgency macro-F1 was 0.534, and emergency recall was 6/24 (0.250). The report and limits are documented in `reports/baseline-results.md`.
+- TF-IDF and Logistic Regression and a multilingual encoder have been compared on the frozen test set. The encoder scored category macro-F1 0.867 and emergency recall 13/24 (0.542), while urgency macro-F1 was 0.424. Full results and limitations are documented in `reports/model-comparison-results.md`.
 - The project is a research demo, not a live civic service.
 
 ## Setup
