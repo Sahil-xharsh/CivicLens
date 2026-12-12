@@ -57,3 +57,21 @@ The encoder model is downloaded on first use. The report is written to `reports/
 ```
 
 Prompt calls are cached during a run. The prompted model's confidence and emergency score are model estimates and are not calibrated probabilities. The comparison evaluates the frozen test data after threshold selection on development data and does not use test results for tuning.
+
+## Text API and demo
+
+The deterministic review policy sends predicted emergency risks, critical urgency, borderline emergency scores, and low category confidence to human review. Other results receive a suggested category route. This policy is a research-demo heuristic, not a validated operational protocol.
+
+Start the local API in one PowerShell terminal:
+
+```powershell
+.venv\Scripts\python scripts/serve_api.py
+```
+
+Open a second terminal and start the Streamlit text demo:
+
+```powershell
+.venv\Scripts\python -m streamlit run app/streamlit_app.py
+```
+
+The API provides `GET /health`, `POST /classify`, and interactive documentation at `http://127.0.0.1:8000/docs`. The baseline is fitted on the training split when the first classification request arrives. The interface accepts text only; image handling is a later milestone.
