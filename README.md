@@ -7,11 +7,11 @@ CivicLens is a portfolio research project for classifying civic complaints and i
 - The label guide, dataset validator, and provenance records are in place.
 - The dataset has 300 rows: 170 human-labeled train/development examples, the 30-row synthetic pilot, and 100 human-labeled frozen test examples.
 - TF-IDF and Logistic Regression and a multilingual encoder have been compared on the frozen test set. The encoder scored category macro-F1 0.867 and emergency recall 13/24 (0.542), while urgency macro-F1 was 0.424. Full results and limitations are documented in `reports/model-comparison-results.md`.
-- The project is a research demo, not a live civic service.
+- Deterministic human-review policy, FastAPI text and image endpoints, and Streamlit demo are implemented. The text flow is locally smoke-checked; image generation still needs its model weights on first use. The policy is an unvalidated research heuristic; the demo is not a live civic service.
 
 ## Setup
 
-Create an isolated Python environment and install the baseline dependencies:
+Create an isolated Python environment and install the project dependencies:
 
 ```powershell
 python -m venv .venv
@@ -74,4 +74,4 @@ Open a second terminal and start the Streamlit text demo:
 .venv\Scripts\python -m streamlit run app/streamlit_app.py
 ```
 
-The API provides `GET /health`, `POST /classify`, and interactive documentation at `http://127.0.0.1:8000/docs`. The baseline is fitted on the training split when the first classification request arrives. The interface accepts text only; image handling is a later milestone.
+The API provides `GET /health`, `POST /classify`, and `POST /classify-image`, with interactive documentation at `http://127.0.0.1:8000/docs`. The baseline is fitted on the training split when the first classification request arrives. The image endpoint accepts JPEG, PNG, and WebP files up to 8 MB and 20 megapixels. It uses the local `Salesforce/blip-image-captioning-base` model; model weights download on first use. The generated caption is sent through the same text classifier and review policy as text input. Review the image and caption because captions can omit or invent details.
